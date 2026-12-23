@@ -130,7 +130,22 @@ const moduleTitles={dashboard:'Dashboard',invoice:'Invoice',payment:'Payments',h
 function currentModule(){return window.currentSection||'dashboard'}
 function openModule(id){go(id)}
 function applyModuleView(){go(currentModule())}
-function go(id){if(user?.role!=='admin'&&(id==='employees'||id==='settings')){alert('Admin access only');return;}if(user?.role!=='admin'&&id!=='dashboard'&&user?.permissions?.[id]!==true){alert('You do not have permission to open this module');return;}const allowed={dashboard:['dashboard'],invoice:['invoice'],payment:['payment'],handover:['handover'],expenses:['expenses'],reports:['reports'],settings:['settings'],employees:['employees']};const sections=['dashboard','invoiceImport','invoice','payment','dailyPaymentReport','handover','expenses','expenseReport','reports','settings','employees'];window.currentSection=id;sections.forEach(s=>$(s).classList.toggle('hidden',!allowed[id]?.includes(s)));document.querySelector('.stats').classList.toggle('hidden',id!=='dashboard');$('nav').querySelectorAll('button').forEach(b=>b.classList.remove('active'));if(id==='dashboard')refreshDashboard();if(id==='handover')loadHandoverBillReport();if(id==='employees')loadEmployees();window.scrollTo({top:0,behavior:'smooth'})}
+function go(id){
+ const allowed={dashboard:['dashboard'],invoice:['invoice'],payment:['payment'],handover:['handover'],expenses:['expenses'],reports:['reports'],settings:['settings'],employees:['employees']};
+ const sections=['dashboard','invoiceImport','invoice','payment','dailyPaymentReport','handover','expenses','expenseReport','reports','settings','employees'];
+ if(!allowed[id])return;
+ if(user?.role!=='admin'&&(id==='employees'||id==='settings')){alert('Admin access only');return;}
+ if(user?.role!=='admin'&&id!=='dashboard'&&user?.permissions?.[id]!==true){alert('You do not have permission to open this module');return;}
+ sections.forEach(s=>{const el=$(s);if(el)el.classList.toggle('hidden',!allowed[id].includes(s));});
+ const stats=document.querySelector('.stats');if(stats)stats.classList.toggle('hidden',id!=='dashboard');
+ document.querySelectorAll('#nav button').forEach(b=>b.classList.remove('active'));
+ const navButton=document.querySelector('#nav button[onclick="go(\''+id+'\')"]');if(navButton)navButton.classList.add('active');
+ if(id==='dashboard')refreshDashboard();
+ if(id==='handover')loadHandoverBillReport();
+ if(id==='employees')loadEmployees();
+ window.currentSection=id;
+ window.scrollTo({top:0,behavior:'smooth'});
+}
 
 function showApp(){document.querySelectorAll('.admin-only').forEach(el=>el.classList.toggle('hidden',user?.role!=='admin'));$('login').classList.add('hidden');$('app').classList.remove('hidden');$('nav').classList.remove('hidden');$('employeeNav').classList.toggle('hidden',user?.role!=='admin');const title=document.querySelector('#dashboard .welcome h1');if(title)title.textContent='Welcome Back, '+(user?.name||'User')+' 👋';document.querySelectorAll('#nav button[onclick^="go("]').forEach(b=>{const match=b.getAttribute('onclick').match(/go\('([^']+)'\)/);if(!match)return;const id=match[1];if(id==='employees'){b.classList.toggle('hidden',user?.role!=='admin');return;}b.classList.toggle('hidden',user?.role!=='admin'&&id!=='dashboard'&&user?.permissions?.[id]!==true);});refresh().then(()=>{go('dashboard');window.scrollTo({top:0,behavior:'smooth'});});}
 
