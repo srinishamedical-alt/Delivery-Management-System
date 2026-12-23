@@ -34,3 +34,6 @@ Use session cookie from admin login. User endpoint is admin protected.
 - This is a starter production deployment project. Review security, backups, access controls, and validation before relying on it for business-critical use.
 - Render free instances may sleep and free database availability/retention can change. Use paid persistent hosting/database for business operations.
 - Payments are records; this app does not connect to bank/payment gateway.
+
+## Admin Password Reset Update
+ఈ build లో Render Environment Variables లోని ADMIN_EMAIL / ADMIN_PASSWORD ద్వారా Admin credentials startup సమయంలో upsert అవుతాయి. Existing account password కూడా update అవుతుంది; role admin, approved true గా set అవుతాయి. Deploy చేయడానికి ముందు ADMIN_EMAIL login form లో వాడే email తో exact match చేయండి. ADMIN_PASSWORD కనీసం 12 అక్షరాలు ఉండాలి. Password ను public GitHub code లో పెట్టకండి.
