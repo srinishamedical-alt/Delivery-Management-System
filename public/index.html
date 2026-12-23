@@ -415,7 +415,8 @@ function go(id){
  const sections=['dashboard','invoiceImport','invoice','payment','dailyPaymentReport','purchasePayment','purchasePaymentReport','handover','expenses','expenseReport','personalExpenses','personalExpenseReport','reports','settings','employees'];
  if(!allowed[id])return;
  if(user?.role!=='admin'&&(id==='employees'||id==='settings')){alert('Admin access only');return;}
- if(user?.role!=='admin'&&id!=='dashboard'&&user?.permissions?.[id]!==true){alert('You do not have permission to open this module');return;}
+ const permissionKey=({purchasePayment:'payment',personalExpenses:'expenses',purchasePaymentReport:'payment',personalExpenseReport:'expenses'})[id]||id;
+ if(user?.role!=='admin'&&id!=='dashboard'&&user?.permissions?.[permissionKey]!==true){alert('You do not have permission to open this module');return;}
  sections.forEach(section=>{const el=$(section);if(el)el.classList.toggle('hidden',!allowed[id].includes(section));});
  const summary=document.querySelector('#app > .stats');if(summary)summary.classList.toggle('hidden',id!=='dashboard');
  document.querySelectorAll('#nav button').forEach(b=>b.classList.remove('active'));
