@@ -98,6 +98,37 @@ button.red{background:#c91f45!important}
 #dashboard .key .blue-key{background:#fff0f5!important;color:#ed1764!important}
 input,select,textarea{border-color:#d7deea!important;border-radius:8px!important;background:#fff!important}
 @media(max-width:600px){nav#nav{background:#061a3a!important}}
+
+/* Mobile responsive layout optimization */
+@media(max-width:768px){
+ html,body{width:100%;overflow-x:hidden}
+ header{left:0;right:0;width:100%;height:auto;min-height:62px;padding:10px 12px!important;display:flex;align-items:center;gap:8px}
+ header h2{font-size:17px!important;max-width:70%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ nav#nav{position:fixed!important;left:0!important;right:0!important;top:62px!important;bottom:auto!important;width:100%!important;height:auto!important;max-height:112px!important;padding:7px 8px!important;display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;gap:6px!important;overflow-x:auto!important;overflow-y:hidden!important;border-bottom:2px solid #e6eaf2;z-index:30}
+ nav#nav button{flex:0 0 auto!important;width:auto!important;white-space:nowrap!important;padding:9px 11px!important;font-size:12px!important;border-radius:9px!important}
+ main.wrap{width:100%!important;max-width:none!important;margin:0!important;padding:122px 10px 16px!important}
+ .grid{grid-template-columns:1fr!important}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .card{padding:13px!important;border-radius:12px!important;margin-bottom:12px!important}
+ #dashboard .welcome{padding:17px!important;min-height:unset!important;display:block!important}
+ #dashboard .welcome h1{font-size:21px!important}
+ #dashboard .dashcards{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ #dashboard .metric{padding:12px!important;min-height:88px!important;font-size:12px!important}
+ #dashboard .metric strong{font-size:20px!important}
+ #dashboard .dashgrid{grid-template-columns:1fr!important;gap:10px!important}
+ #dashboard .dashpanel{padding:12px!important;min-width:0!important}
+ .tablewrap{width:100%!important;max-width:100%!important;overflow-x:auto!important;-webkit-overflow-scrolling:touch}
+ table{min-width:720px!important}
+ input,select,textarea{font-size:16px!important}
+ button{max-width:100%;font-size:13px}
+}
+@media(max-width:420px){
+ header h2{font-size:15px!important}
+ main.wrap{padding-top:116px!important}
+ #dashboard .dashcards{grid-template-columns:1fr 1fr!important}
+ .stats{grid-template-columns:1fr 1fr!important}
+ nav#nav button{padding:8px 9px!important;font-size:11px!important}
+}
 </style></head><body>
 <header><h2>🚚 Delivery Management System</h2><nav id="nav" class="hidden"><button onclick="go('dashboard')">🏠 Dashboard</button><button onclick="go('invoice')">🧾 Invoice</button><button onclick="go('payment')">💰 Payments</button><button onclick="go('handover')">📦 Master Handover</button><button onclick="go('expenses')">💸 Expenses</button><button onclick="go('reports')">📊 Reports</button><button onclick="go('settings')">⚙️ Settings</button><button class="gray" onclick="logout()">Logout</button></nav></header>
 <main class="wrap">
