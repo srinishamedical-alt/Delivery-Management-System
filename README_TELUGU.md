@@ -1,39 +1,25 @@
-# Delivery Management System — Online (Telugu Setup)
+# Delivery Management System – Daily Payment Report update
 
-## Features
-- Online PostgreSQL database; shared data across mobile/PC
-- Admin login from environment variables; staff accounts can be created by admin using API
-- Invoice create/update, status, search, edit, admin delete
-- Multiple Cash/UPI/NEFT/Cheque payments, paid/balance totals
-- Invoice/payment reports, CSV export, browser print/save PDF
-- Responsive UI and Render deployment file
-
-## Local setup
-1. Install Node.js 18+.
-2. Create a PostgreSQL database (Neon recommended).
-3. Copy `.env.example` to `.env` and fill DATABASE_URL, SESSION_SECRET, ADMIN_EMAIL, ADMIN_PASSWORD.
-4. Run `npm install`.
-5. Run `npm start`.
-6. Open http://localhost:3000
-
-Note: This project intentionally uses environment variables for credentials. Do not commit `.env` or share admin password.
+## Added
+- Daily Payment Entry fields: payment date, invoice, amount, mode, Received By, remarks.
+- Daily Payment Report with date-from/date-to filters, payment mode filter and customer/invoice/received-by search.
+- Summary cards for payment count, total collection and cash collection.
+- Checkbox selection and **Print Selected Payments** (only checked rows print).
+- CSV export of filtered report.
+- Payments are stored in PostgreSQL; schema migration adds payment_date, received_by and remarks columns automatically on server start.
+- Existing invoice/payment/handover features are preserved.
 
 ## Render deployment
-1. Create a GitHub repository and upload these project files (do not upload `.env`).
-2. In Render, create a PostgreSQL database or use Neon; copy its connection string.
-3. Create a Render Web Service connected to repository. Render detects `render.yaml`; alternatively set Build Command `npm install`, Start Command `npm start`.
-4. Set environment variables: DATABASE_URL, ADMIN_EMAIL, ADMIN_PASSWORD (12+ chars), SESSION_SECRET (long random value), ADMIN_NAME (optional), NODE_ENV=production.
-5. Deploy. Visit the generated `onrender.com` URL. `/api/health` should show status ok/database connected.
+1. Extract ZIP and upload the project to your GitHub repository (or replace the project files in the existing repository).
+2. Render service Build Command: `npm install`; Start Command: `npm start`.
+3. Keep existing Render Environment values (DATABASE_URL, SESSION_SECRET, ADMIN_EMAIL, ADMIN_PASSWORD, NODE_ENV=production).
+4. Deploy latest commit. Existing PostgreSQL records remain; startup alters payments table with new columns safely.
+5. Login, open Payments and enter payment. Daily Payment Report is shown below payment entry.
 
-## Admin creates staff user
-After admin login, API call (e.g. Postman) POST `/api/auth/users` with JSON:
-`{"name":"Staff Name","email":"staff@example.com","password":"StrongPass8","role":"staff"}`
-Use session cookie from admin login. User endpoint is admin protected.
+## Run local
+- Node.js 20+
+- `npm install`
+- Configure `.env` using `.env.example`
+- `npm start`
 
-## Important
-- This is a starter production deployment project. Review security, backups, access controls, and validation before relying on it for business-critical use.
-- Render free instances may sleep and free database availability/retention can change. Use paid persistent hosting/database for business operations.
-- Payments are records; this app does not connect to bank/payment gateway.
-
-## Admin Password Reset Update
-ఈ build లో Render Environment Variables లోని ADMIN_EMAIL / ADMIN_PASSWORD ద్వారా Admin credentials startup సమయంలో upsert అవుతాయి. Existing account password కూడా update అవుతుంది; role admin, approved true గా set అవుతాయి. Deploy చేయడానికి ముందు ADMIN_EMAIL login form లో వాడే email తో exact match చేయండి. ADMIN_PASSWORD కనీసం 12 అక్షరాలు ఉండాలి. Password ను public GitHub code లో పెట్టకండి.
+Note: This is source code; deploy/build it in your own Render account to make the update live.
