@@ -63,6 +63,41 @@ button{background:#0876ed;border-radius:8px}
 @media(max-width:1100px){#dashboard .dashcards{grid-template-columns:repeat(2,minmax(0,1fr))}#dashboard .dashgrid{grid-template-columns:1fr}}
 @media(max-width:900px){header{padding-left:18px;height:auto;min-height:66px}nav#nav{width:205px;padding-top:78px}main.wrap{padding:82px 12px 20px 218px}}
 @media(max-width:600px){nav#nav{position:fixed;top:66px;bottom:0;width:160px;padding:10px;display:flex!important;flex-direction:column;flex-wrap:nowrap}header{position:fixed;padding:12px 12px 12px 170px;height:66px}main.wrap{padding:78px 8px 12px 170px}#dashboard .dashcards{grid-template-columns:1fr}nav#nav button{padding:8px;font-size:12px}#dashboard .welcome h1{font-size:20px}#dashboard .welcome-art{display:none}}
+
+/* SRINISHA DELIVERY reference dashboard palette: navy + magenta + teal, soft light surfaces */
+body{background:#f1f4fc!important;color:#111827!important;font-family:"Segoe UI",Arial,sans-serif!important}
+header{background:#fff!important;color:#071b36!important;border-bottom:1px solid #e1e7f0!important;box-shadow:0 2px 12px #071b3610!important}
+header h2{font-weight:850!important;letter-spacing:-.3px}
+nav#nav{background:#061a3a!important;border-right:0!important;box-shadow:3px 0 18px #061a3a12}
+nav#nav button{color:#edf3ff!important;background:transparent!important;border-radius:11px!important;font-weight:650!important}
+nav#nav button:hover,nav#nav button.active{background:linear-gradient(110deg,#ec1764,#d80c58)!important;color:#fff!important;box-shadow:0 5px 13px #ed17642e!important}
+button{background:#e91561!important;color:white!important;border-radius:8px!important}
+button.gray{background:#344766!important}
+button.red{background:#c91f45!important}
+.card,.dashpanel{background:#fff!important;border:1px solid #dfe6f0!important;border-radius:16px!important;box-shadow:0 3px 10px #0b1c3b0c!important}
+.stat{background:#fff!important;border:1px solid #dfe6f0!important;color:#667085!important}
+.stat strong{color:#101828!important}
+#dashboard .welcome{background:linear-gradient(105deg,#061a3a 0%,#006b72 52%,#00a083 100%)!important;color:white!important;border-radius:16px!important}
+#dashboard .welcome p{color:#e6f7f7!important}
+#dashboard .metric.blue{background:#fff!important;color:#111827!important;border:1px solid #dfe6f0!important}
+#dashboard .metric.green{background:#fff!important;color:#111827!important;border:1px solid #dfe6f0!important}
+#dashboard .metric.orange{background:#fff!important;color:#111827!important;border:1px solid #dfe6f0!important}
+#dashboard .metric.pink{background:#fff!important;color:#111827!important;border:1px solid #dfe6f0!important}
+#dashboard .metric strong{color:#111827!important}
+#dashboard .metric.blue span:before{color:#ed1764}
+#dashboard .dashpanel h3{color:#111827!important;font-weight:800!important}
+#dashboard .line-blue{stroke:#ed1764!important}
+#dashboard .blue-points circle{stroke:#ed1764!important}
+#dashboard .line-green{stroke:#009b91!important}
+#dashboard .green-points circle{stroke:#009b91!important}
+#dashboard .blue-dot{background:#ed1764!important}
+#dashboard .green-dot{background:#009b91!important}
+#dashboard .donut{background:conic-gradient(#00a783 0 89.7%,#0788c9 89.7% 94.8%,#f5a000 94.8% 98.7%,#ed1764 98.7% 100%)!important}
+#dashboard .recent-table th{background:#edf2fc!important}
+#dashboard .pill.pending{background:#fff0cb!important;color:#a65a00!important}
+#dashboard .key .blue-key{background:#fff0f5!important;color:#ed1764!important}
+input,select,textarea{border-color:#d7deea!important;border-radius:8px!important;background:#fff!important}
+@media(max-width:600px){nav#nav{background:#061a3a!important}}
 </style></head><body>
 <header><h2>🚚 Delivery Management System</h2><nav id="nav" class="hidden"><button onclick="go('dashboard')">🏠 Dashboard</button><button onclick="go('invoice')">🧾 Invoice</button><button onclick="go('payment')">💰 Payments</button><button onclick="go('handover')">📦 Master Handover</button><button onclick="go('expenses')">💸 Expenses</button><button onclick="go('reports')">📊 Reports</button><button onclick="go('settings')">⚙️ Settings</button><button class="gray" onclick="logout()">Logout</button></nav></header>
 <main class="wrap">
