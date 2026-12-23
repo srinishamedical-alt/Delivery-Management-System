@@ -5,7 +5,7 @@
 </style></head><body>
 <header><h2>🚚 Delivery Management System</h2><nav id="nav" class="hidden"><button onclick="go('invoice')">Invoice</button><button onclick="go('payment')">Payments</button><button onclick="go('reports')">Reports</button><button onclick="go('settings')">Settings</button><button class="gray" onclick="logout()">Logout</button></nav></header>
 <main class="wrap">
-<section id="login" class="card login"><h3>🔐 Secure Login</h3><form onsubmit="login(event)"><input id="email" type="email" placeholder="Admin email" required><input id="password" type="password" placeholder="Password" required><button>Login</button></form><p id="loginMsg"></p></section>
+<section id="login" class="card login hidden"><h3>🔐 Secure Login</h3><form onsubmit="login(event)"><input id="email" type="email" placeholder="Admin email" required><input id="password" type="password" placeholder="Password" required><button>Login</button></form><p id="loginMsg"></p></section>
 <div id="app" class="hidden">
 <section class="stats"><div class="stat">Invoices<strong id="count">0</strong></div><div class="stat">Invoice total<strong id="total">₹0.00</strong></div><div class="stat">Balance due<strong id="balance">₹0.00</strong></div></section>
 <section class="card" id="invoice"><h3>📌 Invoice Entry</h3><form onsubmit="saveInvoice(event)"><input type="hidden" id="id"><div class="grid"><input id="no" placeholder="Invoice Number" required><input id="customer" placeholder="Customer Name" required><input id="date" type="date" required><input id="amount" type="number" min="0" step=".01" placeholder="Invoice Amount" required><input id="deliveryBoy" placeholder="Delivery Boy Name"><input id="orderBy" placeholder="Order Given By Name"><select id="status"><option>Pending</option><option>Delivered</option><option>Cancel</option></select><textarea id="remark" placeholder="Remark"></textarea></div><button>Save / Update Invoice</button><button type="button" class="gray" onclick="clearInvoice()">Clear</button></form></section>
@@ -16,7 +16,7 @@
 <section class="card" id="settings"><h3>⚙️ Settings / Reports</h3><button onclick="window.print()">🖨 Print Reports</button> <button onclick="exportCSV()">📤 Export CSV</button><button class="gray" onclick="exportPDF()">📄 Save PDF</button><p>Data is stored in the online PostgreSQL database.</p></section>
 </div></main>
 <script>
-let invoices=[],payments=[],user=null;const $=id=>document.getElementById(id),money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+let invoices=[],payments=[],user={id:0,name:'Direct Access',email:'',role:'admin'};const $=id=>document.getElementById(id),money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
 async function api(url,opts={}){let r=await fetch('/api'+url,{credentials:'same-origin',headers:{'Content-Type':'application/json'},...opts});let d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error||'Request failed');return d}
 async function login(e){e.preventDefault();$('loginMsg').textContent='Signing in…';try{let d=await api('/auth/login',{method:'POST',body:JSON.stringify({email:$('email').value,password:$('password').value})});user=d.user;showApp();}catch(err){$('loginMsg').textContent=err.message}}
 async function logout(){await api('/auth/logout',{method:'POST'});user=null;$('app').classList.add('hidden');$('nav').classList.add('hidden');$('login').classList.remove('hidden')}
@@ -34,5 +34,5 @@ function exportPDF(){window.print()}
 function go(id){$(id).scrollIntoView({behavior:'smooth'})}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 $('search').addEventListener('input',render);$('date').value=new Date().toISOString().slice(0,10);
-api('/auth/me').then(d=>{user=d.user;showApp()}).catch(()=>{});
+showApp();
 </script></body></html>
