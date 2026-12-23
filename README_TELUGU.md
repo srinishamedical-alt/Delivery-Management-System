@@ -23,3 +23,11 @@
 - `npm start`
 
 Note: This is source code; deploy/build it in your own Render account to make the update live.
+
+
+## Admin / Employee permissions update
+- Admin-only employee listing endpoint: GET /api/auth/users
+- Admin can set role, approved status and module permissions with PATCH /api/auth/users/:id/permissions
+- Permission keys: dashboard, invoice, payment, handover, expenses, reports, settings
+- Employee API module access is checked server-side; Admin role bypasses module checks.
+- New staff users default to dashboard-only access unless permissions are specified at creation.
