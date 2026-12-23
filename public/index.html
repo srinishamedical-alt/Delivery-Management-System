@@ -28,6 +28,41 @@ button{background:#1265ed;border-radius:8px}
 #dashboard .summaryrow{display:flex;justify-content:space-between;padding:11px 3px;border-bottom:1px solid #eef2f7}
 @media(max-width:900px){header{padding-left:18px;height:auto;min-height:66px}nav#nav{width:205px;padding-top:78px}main.wrap{padding:82px 12px 20px 218px}#dashboard .dashcards{grid-template-columns:repeat(2,minmax(0,1fr))}#dashboard .dashgrid{grid-template-columns:1fr}}
 @media(max-width:600px){nav#nav{position:fixed;top:66px;bottom:0;width:170px;padding:10px;display:flex!important;flex-direction:column;flex-wrap:nowrap}header{position:fixed;padding:12px 12px 12px 180px;height:66px}main.wrap{padding:78px 10px 12px 180px}.stats{grid-template-columns:1fr}#dashboard .dashcards{grid-template-columns:1fr 1fr}nav#nav button{padding:8px;font-size:12px}}
+ 
+/* Dashboard visual skin inspired by the supplied SRINISHA reference */
+body{background:#eef2f8;color:#071b3a;font-family:"Segoe UI",Arial,sans-serif}
+header{position:fixed;top:0;left:0;right:0;height:88px;z-index:20;background:#fff;color:#071b3a;padding:12px 22px 12px 306px;box-shadow:0 2px 12px #0b244018;border-bottom:1px solid #e5eaf2}
+header h2{font-size:24px;font-weight:800}
+nav#nav.hidden{display:none!important}
+nav#nav{position:fixed;top:0;bottom:0;left:0;width:290px;background:#f1f3f8;padding:105px 12px 20px;display:flex;flex-direction:column;gap:7px;overflow:auto;z-index:19;border-right:1px solid #dce4f0}
+nav#nav button{background:transparent;color:#0b1d3a;text-align:left;border-radius:10px;padding:14px 17px;font-size:16px;font-weight:700}
+nav#nav button:hover,nav#nav button.active{background:#0876ed;color:white}
+main.wrap{max-width:none;margin:0;padding:105px 18px 28px 308px}
+.card{border:1px solid #e3eaf3;border-radius:16px;box-shadow:0 3px 12px #102c4d0b;padding:20px}
+button{background:#0876ed;border-radius:8px}
+#dashboard{padding:0;background:transparent;border:0;box-shadow:none}
+#dashboard .welcome{background:linear-gradient(100deg,#0876ed,#eaf3ff);color:#fff;padding:25px;border-radius:15px;margin-bottom:17px;display:flex;justify-content:space-between;align-items:center;min-height:110px}
+#dashboard .welcome h1{font-size:29px;margin:0 0 8px}#dashboard .welcome p{margin:0;color:#e7f3ff}
+#dashboard .welcome-art{font-size:44px}
+#dashboard .dashcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:17px}
+#dashboard .metric{padding:19px;border-radius:15px;color:#fff;min-height:132px;font-weight:700;box-shadow:0 3px 8px #102c4d16}#dashboard .metric strong{display:block;font-size:30px;margin:10px 0 5px}#dashboard .metric small{opacity:.9;font-weight:500}
+#dashboard .metric.blue{background:#0876ed}#dashboard .metric.green{background:#12b95a}#dashboard .metric.orange{background:#ffad00}#dashboard .metric.pink{background:#ed1764}
+#dashboard .dashgrid{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}
+#dashboard .dashpanel{background:white;border:1px solid #e3eaf3;border-radius:16px;padding:18px;min-height:190px;box-shadow:0 3px 10px #102c4d0a}
+#dashboard .dashpanel h3{font-size:21px;margin:0 0 16px}#dashboard .dashpanel h3 a{float:right;font-size:14px;color:#0876ed}
+#dashboard .legend{display:flex;justify-content:flex-end;gap:18px;font-weight:600;font-size:13px;margin-bottom:8px}
+#dashboard .dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px}#dashboard .blue-dot{background:#0876ed}#dashboard .green-dot{background:#12b95a}#dashboard .yellow-dot{background:#ffb000}
+#dashboard .trend-graphic svg{width:100%;height:205px;overflow:visible}#dashboard .gridlines path{stroke:#e5eaf2;stroke-width:1}#dashboard .line-blue,#dashboard .line-green{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}#dashboard .line-blue{stroke:#0876ed}#dashboard .line-green{stroke:#12b95a}#dashboard .blue-points circle{fill:#fff;stroke:#0876ed;stroke-width:5}#dashboard .green-points circle{fill:#fff;stroke:#12b95a;stroke-width:5}
+#dashboard .chart-days{display:flex;justify-content:space-between;font-size:12px;font-weight:600}
+#dashboard .status-content{display:flex;align-items:center;justify-content:space-around;gap:15px;flex-wrap:wrap}
+#dashboard .donut{width:205px;height:205px;border-radius:50%;background:conic-gradient(#12b95a 0 92.5%,#0876ed 92.5% 98.4%,#ffb000 98.4% 100%);display:grid;place-items:center}
+#dashboard .donut>div{width:142px;height:142px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column}#dashboard .donut b{font-size:30px}#dashboard .donut span{font-size:15px;font-weight:700}
+#dashboard .status-legend{display:grid;gap:17px;font-size:14px}#dashboard .status-legend b{display:block;margin:3px 0 0 20px}
+#dashboard .recent-table table{min-width:0}#dashboard .recent-table th{background:#e5edf8}#dashboard .pill{border-radius:30px;padding:4px 12px;font-weight:700}#dashboard .pill.pending{background:#fff0c2;color:#b45309}
+#dashboard .keygrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}#dashboard .key{padding:15px;border-radius:13px;display:flex;flex-direction:column;gap:7px;font-weight:600}#dashboard .key b{font-size:28px}#dashboard .blue-key{background:#e9f2ff;color:#0876ed}#dashboard .green-key{background:#e8fbf0;color:#0b9c49}#dashboard .yellow-key{background:#fff6dd;color:#d18b00}#dashboard .purple-key{background:#f4eaff;color:#7734c8}
+@media(max-width:1100px){#dashboard .dashcards{grid-template-columns:repeat(2,minmax(0,1fr))}#dashboard .dashgrid{grid-template-columns:1fr}}
+@media(max-width:900px){header{padding-left:18px;height:auto;min-height:66px}nav#nav{width:205px;padding-top:78px}main.wrap{padding:82px 12px 20px 218px}}
+@media(max-width:600px){nav#nav{position:fixed;top:66px;bottom:0;width:160px;padding:10px;display:flex!important;flex-direction:column;flex-wrap:nowrap}header{position:fixed;padding:12px 12px 12px 170px;height:66px}main.wrap{padding:78px 8px 12px 170px}#dashboard .dashcards{grid-template-columns:1fr}nav#nav button{padding:8px;font-size:12px}#dashboard .welcome h1{font-size:20px}#dashboard .welcome-art{display:none}}
 </style></head><body>
 <header><h2>🚚 Delivery Management System</h2><nav id="nav" class="hidden"><button onclick="go('dashboard')">🏠 Dashboard</button><button onclick="go('invoice')">🧾 Invoice</button><button onclick="go('payment')">💰 Payments</button><button onclick="go('handover')">📦 Master Handover</button><button onclick="go('expenses')">💸 Expenses</button><button onclick="go('reports')">📊 Reports</button><button onclick="go('settings')">⚙️ Settings</button><button class="gray" onclick="logout()">Logout</button></nav></header>
 <main class="wrap">
@@ -35,12 +70,20 @@ button{background:#1265ed;border-radius:8px}
 <div id="app" class="hidden">
 <section class="stats"><div class="stat">Invoices<strong id="count">0</strong></div><div class="stat">Invoice total<strong id="total">₹0.00</strong></div><div class="stat">Balance due<strong id="balance">₹0.00</strong></div></section>
 <section id="dashboard" class="card">
-<div class="welcome"><div><h1>Welcome Back, Admin 👋</h1><p>Monitor orders, deliveries, payments and expenses in real time.</p></div><div style="font-size:42px">🛵 📍</div></div>
-<div class="dashcards"><div class="metric blue">Total Orders<strong id="dashOrders">—</strong></div><div class="metric green">Delivered<strong id="dashDelivered">—</strong></div><div class="metric orange">Pending<strong id="dashPending">—</strong></div><div class="metric purple">Today Revenue<strong id="dashRevenue">—</strong></div></div>
-<div class="dashgrid"><div class="dashpanel"><h3>Orders Overview (Last 7 Days)</h3><p style="color:#667085">Order and delivery performance</p><div class="barrow">Orders <div class="bar" style="background:#1769e0"></div></div><div class="barrow">Delivered <div class="bar"></div></div><div class="barrow">Payments <div class="bar" style="background:#ff9b00"></div></div></div>
-<div class="dashpanel"><h3>Today Summary</h3><div class="summaryrow"><span>🛒 Invoices / Orders</span><b id="dashSummaryOrders">—</b></div><div class="summaryrow"><span>💳 Payments Received</span><b id="dashPayments">₹0.00</b></div><div class="summaryrow"><span>🪙 Expenses Today</span><b id="dashExpenses">₹0.00</b></div><div class="summaryrow"><span>📈 Net Profit</span><b id="dashProfit">₹0.00</b></div></div>
-<div class="dashpanel"><h3>Delivery Status</h3><div class="barrow">Delivered <div class="bar"></div></div><div class="barrow">Pending <div class="bar" style="background:#ff9800"></div></div><div class="barrow">Cancelled <div class="bar" style="background:#e11d48"></div></div></div>
-<div class="dashpanel"><h3>Expenses & Payments (This Month)</h3><div class="summaryrow"><span>Total Expenses</span><b id="dashMonthExpenses">₹0.00</b></div><div class="summaryrow"><span>Total Payments</span><b id="dashMonthPayments">₹0.00</b></div><p style="color:#667085">Open Expenses for date-wise reports.</p></div></div></section>
+<div class="welcome"><div><h1>Welcome Back, Admin 👋</h1><p>Monitor deliveries, invoices, payments and expenses in real time.</p></div><div class="welcome-art">🚚 📍</div></div>
+<div class="dashcards">
+<div class="metric blue"><span>🚚 Total Deliveries</span><strong id="dashOrders">—</strong><small>All invoices / orders</small></div>
+<div class="metric green"><span>₹ Total Amount</span><strong id="dashRevenue">₹0.00</strong><small>Invoice amount</small></div>
+<div class="metric orange"><span>📦 Completed</span><strong id="dashDelivered">—</strong><small>Delivered orders</small></div>
+<div class="metric pink"><span>⌛ Pending</span><strong id="dashPending">—</strong><small>Awaiting delivery</small></div>
+</div>
+<div class="dashgrid">
+<div class="dashpanel trend"><h3>📊 Deliveries &amp; Amount Trend</h3><div class="legend"><span><i class="dot blue-dot"></i> Deliveries</span><span><i class="dot green-dot"></i> Amount (₹)</span></div>
+<div class="trend-graphic"><svg viewBox="0 0 700 210" role="img" aria-label="Delivery and amount trend chart" preserveAspectRatio="none"><g class="gridlines"><path d="M40 20H680 M40 60H680 M40 100H680 M40 140H680 M40 180H680"/></g><polyline class="line-blue" points="40,150 145,120 250,95 355,80 460,105 565,60 680,35"/><polyline class="line-green" points="40,175 145,150 250,130 355,125 460,145 565,105 680,90"/><g class="blue-points"><circle cx="40" cy="150" r="6"/><circle cx="145" cy="120" r="6"/><circle cx="250" cy="95" r="6"/><circle cx="355" cy="80" r="6"/><circle cx="460" cy="105" r="6"/><circle cx="565" cy="60" r="6"/><circle cx="680" cy="35" r="6"/></g><g class="green-points"><circle cx="40" cy="175" r="6"/><circle cx="145" cy="150" r="6"/><circle cx="250" cy="130" r="6"/><circle cx="355" cy="125" r="6"/><circle cx="460" cy="145" r="6"/><circle cx="565" cy="105" r="6"/><circle cx="680" cy="90" r="6"/></g></svg><div class="chart-days"><span>17 Dec</span><span>18 Dec</span><span>19 Dec</span><span>20 Dec</span><span>21 Dec</span><span>22 Dec</span><span>23 Dec</span></div></div></div>
+<div class="dashpanel status"><h3>🔷 Delivery Status</h3><div class="status-content"><div class="donut"><div><b id="dashStatusPercent">—</b><span>Completed</span></div></div><div class="status-legend"><div><i class="dot green-dot"></i><span>Completed <b id="dashStatusDelivered">—</b></span></div><div><i class="dot blue-dot"></i><span>Pending <b id="dashStatusPending">—</b></span></div><div><i class="dot yellow-dot"></i><span>Cancelled <b>—</b></span></div></div></div></div>
+<div class="dashpanel recent"><h3>📋 Recent Deliveries <a href="#" onclick="go('reports');return false">View All →</a></h3><div class="recent-table"><table><thead><tr><th>Date</th><th>Customer</th><th>Status</th><th>Amount (₹)</th></tr></thead><tbody><tr><td>—</td><td>Recent invoice records appear in Reports</td><td><span class="pill pending">Pending</span></td><td>—</td></tr></tbody></table></div></div>
+<div class="dashpanel metrics"><h3>📊 Key Metrics <small>(This Month)</small></h3><div class="keygrid"><div class="key blue-key"><span>👥 Total Customers</span><b>—</b></div><div class="key green-key"><span>📦 Total Orders</span><b id="dashSummaryOrders">—</b></div><div class="key yellow-key"><span>🛣️ On Route</span><b>—</b></div><div class="key purple-key"><span>✓ On Time Delivery</span><b>—</b></div></div><div class="summaryrow"><span>💳 Payments Received</span><b id="dashPayments">₹0.00</b></div><div class="summaryrow"><span>🪙 Expenses Today</span><b id="dashExpenses">₹0.00</b></div><div class="summaryrow"><span>📈 Net Profit</span><b id="dashProfit">₹0.00</b></div></div>
+</div></section>
 <section class="card" id="invoiceImport"><h3>📥 Import Invoices</h3><p>Upload CSV invoice data. Imported bills will be available in Invoice Report and Master Handover.</p><div class="grid"><button type="button" class="gray" onclick="downloadInvoiceSample()">⬇ Download Sample Import Invoices</button><input id="invoiceImportFile" type="file" accept=".csv,text/csv"><button type="button" onclick="importInvoices()">📤 Import Invoices</button></div><p id="invoiceImportResult" aria-live="polite"></p></section>
 <section class="card" id="invoice"><h3>📌 Invoice Entry</h3><form onsubmit="saveInvoice(event)"><input type="hidden" id="id"><div class="grid"><input id="no" placeholder="Invoice Number" required><input id="customer" placeholder="Customer Name" required><input id="date" type="date" required><input id="amount" type="number" min="0" step=".01" placeholder="Invoice Amount" required><input id="deliveryBoy" placeholder="Delivery Boy Name"><input id="orderBy" placeholder="Order Given By Name"><select id="status"><option>Pending</option><option>Delivered</option><option>Cancel</option></select><textarea id="remark" placeholder="Remark"></textarea></div><button>Save / Update Invoice</button><button type="button" class="gray" onclick="clearInvoice()">Clear</button></form></section>
 <section class="card" id="handover"><h3>📦 Master: Bulk Invoice Handover</h3><p>Select invoices in the report, choose delivery boy and handover date, then assign them together.</p><div class="grid"><input id="handoverBoy" placeholder="Delivery Boy Name" required><input id="handoverDate" type="date" required><button onclick="submitHandover()">Assign Selected Invoices</button></div><p id="handoverSummary">0 invoices selected</p><h4>Select Invoices for Handover</h4><div class="tablewrap"><table><thead><tr><th>Select</th><th>Invoice</th><th>Customer</th><th>Date</th><th>Amount</th><th>Status</th></tr></thead><tbody id="handoverInvoiceRows"></tbody></table></div><h4>📋 Bill-wise Handover Report</h4><div class="grid"><label>From Date <input id="handoverReportFrom" type="date"></label><label>To Date <input id="handoverReportTo" type="date"></label><button onclick="loadHandoverBillReport()">Filter Report</button><button class="gray" onclick="printHandoverBillReport()">Print</button><button class="gray" onclick="exportHandoverBillReport()">Export CSV</button></div><p id="handoverBillSummary">Bills: 0 | Total: ₹0.00</p><div class="tablewrap"><table><thead><tr><th>Batch No</th><th>Bill No</th><th>Bill Date</th><th>Customer</th><th>Delivery Boy</th><th>Handover Date</th><th>Bill Amount</th><th>Payment Status</th><th>Handover Status</th></tr></thead><tbody id="handoverBillRows"></tbody></table></div><h4>Recent Handover Batches</h4><div class="tablewrap"><table><thead><tr><th>Batch No</th><th>Date</th><th>Delivery Boy</th><th>Invoices</th><th>Total Amount</th></tr></thead><tbody id="handoverRows"></tbody></table></div></section>
@@ -108,6 +151,41 @@ button{background:#1265ed;border-radius:8px}
 #dashboard .summaryrow{display:flex;justify-content:space-between;padding:11px 3px;border-bottom:1px solid #eef2f7}
 @media(max-width:900px){header{padding-left:18px;height:auto;min-height:66px}nav#nav{width:205px;padding-top:78px}main.wrap{padding:82px 12px 20px 218px}#dashboard .dashcards{grid-template-columns:repeat(2,minmax(0,1fr))}#dashboard .dashgrid{grid-template-columns:1fr}}
 @media(max-width:600px){nav#nav{position:fixed;top:66px;bottom:0;width:170px;padding:10px;display:flex!important;flex-direction:column;flex-wrap:nowrap}header{position:fixed;padding:12px 12px 12px 180px;height:66px}main.wrap{padding:78px 10px 12px 180px}.stats{grid-template-columns:1fr}#dashboard .dashcards{grid-template-columns:1fr 1fr}nav#nav button{padding:8px;font-size:12px}}
+ 
+/* Dashboard visual skin inspired by the supplied SRINISHA reference */
+body{background:#eef2f8;color:#071b3a;font-family:"Segoe UI",Arial,sans-serif}
+header{position:fixed;top:0;left:0;right:0;height:88px;z-index:20;background:#fff;color:#071b3a;padding:12px 22px 12px 306px;box-shadow:0 2px 12px #0b244018;border-bottom:1px solid #e5eaf2}
+header h2{font-size:24px;font-weight:800}
+nav#nav.hidden{display:none!important}
+nav#nav{position:fixed;top:0;bottom:0;left:0;width:290px;background:#f1f3f8;padding:105px 12px 20px;display:flex;flex-direction:column;gap:7px;overflow:auto;z-index:19;border-right:1px solid #dce4f0}
+nav#nav button{background:transparent;color:#0b1d3a;text-align:left;border-radius:10px;padding:14px 17px;font-size:16px;font-weight:700}
+nav#nav button:hover,nav#nav button.active{background:#0876ed;color:white}
+main.wrap{max-width:none;margin:0;padding:105px 18px 28px 308px}
+.card{border:1px solid #e3eaf3;border-radius:16px;box-shadow:0 3px 12px #102c4d0b;padding:20px}
+button{background:#0876ed;border-radius:8px}
+#dashboard{padding:0;background:transparent;border:0;box-shadow:none}
+#dashboard .welcome{background:linear-gradient(100deg,#0876ed,#eaf3ff);color:#fff;padding:25px;border-radius:15px;margin-bottom:17px;display:flex;justify-content:space-between;align-items:center;min-height:110px}
+#dashboard .welcome h1{font-size:29px;margin:0 0 8px}#dashboard .welcome p{margin:0;color:#e7f3ff}
+#dashboard .welcome-art{font-size:44px}
+#dashboard .dashcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:17px}
+#dashboard .metric{padding:19px;border-radius:15px;color:#fff;min-height:132px;font-weight:700;box-shadow:0 3px 8px #102c4d16}#dashboard .metric strong{display:block;font-size:30px;margin:10px 0 5px}#dashboard .metric small{opacity:.9;font-weight:500}
+#dashboard .metric.blue{background:#0876ed}#dashboard .metric.green{background:#12b95a}#dashboard .metric.orange{background:#ffad00}#dashboard .metric.pink{background:#ed1764}
+#dashboard .dashgrid{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}
+#dashboard .dashpanel{background:white;border:1px solid #e3eaf3;border-radius:16px;padding:18px;min-height:190px;box-shadow:0 3px 10px #102c4d0a}
+#dashboard .dashpanel h3{font-size:21px;margin:0 0 16px}#dashboard .dashpanel h3 a{float:right;font-size:14px;color:#0876ed}
+#dashboard .legend{display:flex;justify-content:flex-end;gap:18px;font-weight:600;font-size:13px;margin-bottom:8px}
+#dashboard .dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px}#dashboard .blue-dot{background:#0876ed}#dashboard .green-dot{background:#12b95a}#dashboard .yellow-dot{background:#ffb000}
+#dashboard .trend-graphic svg{width:100%;height:205px;overflow:visible}#dashboard .gridlines path{stroke:#e5eaf2;stroke-width:1}#dashboard .line-blue,#dashboard .line-green{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}#dashboard .line-blue{stroke:#0876ed}#dashboard .line-green{stroke:#12b95a}#dashboard .blue-points circle{fill:#fff;stroke:#0876ed;stroke-width:5}#dashboard .green-points circle{fill:#fff;stroke:#12b95a;stroke-width:5}
+#dashboard .chart-days{display:flex;justify-content:space-between;font-size:12px;font-weight:600}
+#dashboard .status-content{display:flex;align-items:center;justify-content:space-around;gap:15px;flex-wrap:wrap}
+#dashboard .donut{width:205px;height:205px;border-radius:50%;background:conic-gradient(#12b95a 0 92.5%,#0876ed 92.5% 98.4%,#ffb000 98.4% 100%);display:grid;place-items:center}
+#dashboard .donut>div{width:142px;height:142px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column}#dashboard .donut b{font-size:30px}#dashboard .donut span{font-size:15px;font-weight:700}
+#dashboard .status-legend{display:grid;gap:17px;font-size:14px}#dashboard .status-legend b{display:block;margin:3px 0 0 20px}
+#dashboard .recent-table table{min-width:0}#dashboard .recent-table th{background:#e5edf8}#dashboard .pill{border-radius:30px;padding:4px 12px;font-weight:700}#dashboard .pill.pending{background:#fff0c2;color:#b45309}
+#dashboard .keygrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}#dashboard .key{padding:15px;border-radius:13px;display:flex;flex-direction:column;gap:7px;font-weight:600}#dashboard .key b{font-size:28px}#dashboard .blue-key{background:#e9f2ff;color:#0876ed}#dashboard .green-key{background:#e8fbf0;color:#0b9c49}#dashboard .yellow-key{background:#fff6dd;color:#d18b00}#dashboard .purple-key{background:#f4eaff;color:#7734c8}
+@media(max-width:1100px){#dashboard .dashcards{grid-template-columns:repeat(2,minmax(0,1fr))}#dashboard .dashgrid{grid-template-columns:1fr}}
+@media(max-width:900px){header{padding-left:18px;height:auto;min-height:66px}nav#nav{width:205px;padding-top:78px}main.wrap{padding:82px 12px 20px 218px}}
+@media(max-width:600px){nav#nav{position:fixed;top:66px;bottom:0;width:160px;padding:10px;display:flex!important;flex-direction:column;flex-wrap:nowrap}header{position:fixed;padding:12px 12px 12px 170px;height:66px}main.wrap{padding:78px 8px 12px 170px}#dashboard .dashcards{grid-template-columns:1fr}nav#nav button{padding:8px;font-size:12px}#dashboard .welcome h1{font-size:20px}#dashboard .welcome-art{display:none}}
 </style></head><body><h2>DAILY PAYMENT REPORT</h2><table><thead><tr><th>#</th><th>Date</th><th>Customer</th><th>Invoice</th><th>Amount</th><th>Mode</th><th>Received By</th><th>Remarks</th></tr></thead><tbody>${rows}</tbody></table><p class="total">Selected Entries: ${selected.length} | Total Collection: ${money(total)}</p><script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close()}
 function exportDailyPaymentsCSV(){let rows=[...document.querySelectorAll('#dailyPaymentRows tr')].map(tr=>[...tr.querySelectorAll('td')].slice(1).map(td=>td.innerText));if(!rows.length)return alert('No report rows');let csv=[['#','Payment Date','Customer','Invoice','Amount','Mode','Received By','Remarks'],...rows].map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');let b=new Blob([csv],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='daily-payment-report.csv';a.click();URL.revokeObjectURL(a.href)}
 
@@ -143,6 +221,41 @@ button{background:#1265ed;border-radius:8px}
 #dashboard .summaryrow{display:flex;justify-content:space-between;padding:11px 3px;border-bottom:1px solid #eef2f7}
 @media(max-width:900px){header{padding-left:18px;height:auto;min-height:66px}nav#nav{width:205px;padding-top:78px}main.wrap{padding:82px 12px 20px 218px}#dashboard .dashcards{grid-template-columns:repeat(2,minmax(0,1fr))}#dashboard .dashgrid{grid-template-columns:1fr}}
 @media(max-width:600px){nav#nav{position:fixed;top:66px;bottom:0;width:170px;padding:10px;display:flex!important;flex-direction:column;flex-wrap:nowrap}header{position:fixed;padding:12px 12px 12px 180px;height:66px}main.wrap{padding:78px 10px 12px 180px}.stats{grid-template-columns:1fr}#dashboard .dashcards{grid-template-columns:1fr 1fr}nav#nav button{padding:8px;font-size:12px}}
+ 
+/* Dashboard visual skin inspired by the supplied SRINISHA reference */
+body{background:#eef2f8;color:#071b3a;font-family:"Segoe UI",Arial,sans-serif}
+header{position:fixed;top:0;left:0;right:0;height:88px;z-index:20;background:#fff;color:#071b3a;padding:12px 22px 12px 306px;box-shadow:0 2px 12px #0b244018;border-bottom:1px solid #e5eaf2}
+header h2{font-size:24px;font-weight:800}
+nav#nav.hidden{display:none!important}
+nav#nav{position:fixed;top:0;bottom:0;left:0;width:290px;background:#f1f3f8;padding:105px 12px 20px;display:flex;flex-direction:column;gap:7px;overflow:auto;z-index:19;border-right:1px solid #dce4f0}
+nav#nav button{background:transparent;color:#0b1d3a;text-align:left;border-radius:10px;padding:14px 17px;font-size:16px;font-weight:700}
+nav#nav button:hover,nav#nav button.active{background:#0876ed;color:white}
+main.wrap{max-width:none;margin:0;padding:105px 18px 28px 308px}
+.card{border:1px solid #e3eaf3;border-radius:16px;box-shadow:0 3px 12px #102c4d0b;padding:20px}
+button{background:#0876ed;border-radius:8px}
+#dashboard{padding:0;background:transparent;border:0;box-shadow:none}
+#dashboard .welcome{background:linear-gradient(100deg,#0876ed,#eaf3ff);color:#fff;padding:25px;border-radius:15px;margin-bottom:17px;display:flex;justify-content:space-between;align-items:center;min-height:110px}
+#dashboard .welcome h1{font-size:29px;margin:0 0 8px}#dashboard .welcome p{margin:0;color:#e7f3ff}
+#dashboard .welcome-art{font-size:44px}
+#dashboard .dashcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:17px}
+#dashboard .metric{padding:19px;border-radius:15px;color:#fff;min-height:132px;font-weight:700;box-shadow:0 3px 8px #102c4d16}#dashboard .metric strong{display:block;font-size:30px;margin:10px 0 5px}#dashboard .metric small{opacity:.9;font-weight:500}
+#dashboard .metric.blue{background:#0876ed}#dashboard .metric.green{background:#12b95a}#dashboard .metric.orange{background:#ffad00}#dashboard .metric.pink{background:#ed1764}
+#dashboard .dashgrid{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}
+#dashboard .dashpanel{background:white;border:1px solid #e3eaf3;border-radius:16px;padding:18px;min-height:190px;box-shadow:0 3px 10px #102c4d0a}
+#dashboard .dashpanel h3{font-size:21px;margin:0 0 16px}#dashboard .dashpanel h3 a{float:right;font-size:14px;color:#0876ed}
+#dashboard .legend{display:flex;justify-content:flex-end;gap:18px;font-weight:600;font-size:13px;margin-bottom:8px}
+#dashboard .dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px}#dashboard .blue-dot{background:#0876ed}#dashboard .green-dot{background:#12b95a}#dashboard .yellow-dot{background:#ffb000}
+#dashboard .trend-graphic svg{width:100%;height:205px;overflow:visible}#dashboard .gridlines path{stroke:#e5eaf2;stroke-width:1}#dashboard .line-blue,#dashboard .line-green{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}#dashboard .line-blue{stroke:#0876ed}#dashboard .line-green{stroke:#12b95a}#dashboard .blue-points circle{fill:#fff;stroke:#0876ed;stroke-width:5}#dashboard .green-points circle{fill:#fff;stroke:#12b95a;stroke-width:5}
+#dashboard .chart-days{display:flex;justify-content:space-between;font-size:12px;font-weight:600}
+#dashboard .status-content{display:flex;align-items:center;justify-content:space-around;gap:15px;flex-wrap:wrap}
+#dashboard .donut{width:205px;height:205px;border-radius:50%;background:conic-gradient(#12b95a 0 92.5%,#0876ed 92.5% 98.4%,#ffb000 98.4% 100%);display:grid;place-items:center}
+#dashboard .donut>div{width:142px;height:142px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column}#dashboard .donut b{font-size:30px}#dashboard .donut span{font-size:15px;font-weight:700}
+#dashboard .status-legend{display:grid;gap:17px;font-size:14px}#dashboard .status-legend b{display:block;margin:3px 0 0 20px}
+#dashboard .recent-table table{min-width:0}#dashboard .recent-table th{background:#e5edf8}#dashboard .pill{border-radius:30px;padding:4px 12px;font-weight:700}#dashboard .pill.pending{background:#fff0c2;color:#b45309}
+#dashboard .keygrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}#dashboard .key{padding:15px;border-radius:13px;display:flex;flex-direction:column;gap:7px;font-weight:600}#dashboard .key b{font-size:28px}#dashboard .blue-key{background:#e9f2ff;color:#0876ed}#dashboard .green-key{background:#e8fbf0;color:#0b9c49}#dashboard .yellow-key{background:#fff6dd;color:#d18b00}#dashboard .purple-key{background:#f4eaff;color:#7734c8}
+@media(max-width:1100px){#dashboard .dashcards{grid-template-columns:repeat(2,minmax(0,1fr))}#dashboard .dashgrid{grid-template-columns:1fr}}
+@media(max-width:900px){header{padding-left:18px;height:auto;min-height:66px}nav#nav{width:205px;padding-top:78px}main.wrap{padding:82px 12px 20px 218px}}
+@media(max-width:600px){nav#nav{position:fixed;top:66px;bottom:0;width:160px;padding:10px;display:flex!important;flex-direction:column;flex-wrap:nowrap}header{position:fixed;padding:12px 12px 12px 170px;height:66px}main.wrap{padding:78px 8px 12px 170px}#dashboard .dashcards{grid-template-columns:1fr}nav#nav button{padding:8px;font-size:12px}#dashboard .welcome h1{font-size:20px}#dashboard .welcome-art{display:none}}
 </style></head><body><h2>DATE-WISE EXPENSES REPORT</h2><table><thead><tr><th>#</th><th>Date</th><th>Category</th><th>Expense Name</th><th>Amount</th><th>Mode</th><th>Remarks</th></tr></thead><tbody>${rows.join('')}</tbody></table><script>window.onload=()=>window.print()<\\/script></body></html>`);w.document.close()}
 function exportExpenseCSV(){let rows=[...document.querySelectorAll('#expenseRows tr')].map(tr=>[...tr.querySelectorAll('td')].slice(0,7).map(td=>td.innerText));if(!rows.length)return alert('No report rows');let csv=[['#','Date','Category','Expense Name','Amount','Payment Mode','Remarks'],...rows].map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\\r\\n');let b=new Blob([csv],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='date-wise-expenses-report.csv';a.click();URL.revokeObjectURL(a.href)}
 
