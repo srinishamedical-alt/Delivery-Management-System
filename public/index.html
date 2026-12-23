@@ -147,7 +147,18 @@ async function deleteInvoice(id){if(confirm('Delete invoice and related payments
 async function deletePayment(id){if(confirm('Delete this payment?')){try{await api('/payments/'+id,{method:'DELETE'});await refresh()}catch(e){alert(e.message)}}}
 async function exportCSV(){try{let r=await fetch('/api/export.csv');if(!r.ok)throw Error('Export failed');let b=await r.blob(),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='delivery-report.csv';a.click();URL.revokeObjectURL(a.href)}catch(e){alert(e.message)}}
 function exportPDF(){window.print()}
-function go(id){$(id).scrollIntoView({behavior:'smooth'});if(id==='dashboard')refreshDashboard()}
+function go(id){
+  const allowed={dashboard:['dashboard'],invoice:['invoice'],payment:['payment','dailyPaymentReport'],handover:['handover'],expenses:['expenses','expenseReport'],reports:['reports'],settings:['settings']};
+  const sections=['dashboard','invoice','payment','dailyPaymentReport','handover','expenses','expenseReport','reports','settings'];
+  if(!allowed[id]) id='dashboard';
+  window.currentSection=id;
+  sections.forEach(section=>{const el=$(section);if(el)el.classList.toggle('hidden',!allowed[id].includes(section));});
+  const summary=document.querySelector('#app > .stats');if(summary)summary.classList.toggle('hidden',id!=='dashboard');
+  const navButtons=$('nav').querySelectorAll('button');
+  navButtons.forEach((button,index)=>{button.classList.toggle('active',index===({dashboard:0,invoice:1,payment:2,handover:3,expenses:4,reports:5,settings:6}[id]));});
+  if(id==='dashboard')refreshDashboard();
+  window.scrollTo({top:0,behavior:'auto'});
+}
 function refreshDashboard(){let n=$('count')?.textContent||'0';let total=$('total')?.textContent||'₹0.00';$('dashOrders').textContent=n;$('dashSummaryOrders').textContent=n;$('dashRevenue').textContent=total}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 $('search').addEventListener('input',render);$('paymentSearch').addEventListener('input',renderDailyPaymentReport);$('expenseSearch').addEventListener('input',renderExpenseReport);$('expenseDate').value=new Date().toISOString().slice(0,10);$('date').value=new Date().toISOString().slice(0,10);$('handoverDate').value=new Date().toISOString().slice(0,10);$('payDate').value=new Date().toISOString().slice(0,10);
