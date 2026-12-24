@@ -102,11 +102,14 @@ input,select,textarea{border-color:#d7deea!important;border-radius:8px!important
 /* Mobile responsive layout optimization */
 @media(max-width:768px){
  html,body{width:100%;overflow-x:hidden}
- header{left:0;right:0;width:100%;height:auto;min-height:62px;padding:10px 12px!important;display:flex;align-items:center;gap:8px}
+ header{left:0;right:0;width:100%;height:auto;min-height:62px;padding:10px 12px 10px 202px!important;display:flex;align-items:center;gap:8px}
  header h2{font-size:17px!important;max-width:70%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
- nav#nav{position:fixed!important;left:0!important;right:0!important;top:62px!important;bottom:auto!important;width:100%!important;height:auto!important;max-height:112px!important;padding:7px 8px!important;display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;gap:6px!important;overflow-x:auto!important;overflow-y:hidden!important;border-bottom:2px solid #e6eaf2;z-index:30}
- nav#nav button{flex:0 0 auto!important;width:auto!important;white-space:nowrap!important;padding:9px 11px!important;font-size:12px!important;border-radius:9px!important}
- main.wrap{width:100%!important;max-width:none!important;margin:0!important;padding:122px 10px 16px!important}
+ /* Use a vertically scrollable mobile sidebar so REPORT MENU is never clipped */
+ nav#nav{position:fixed!important;left:0!important;right:auto!important;top:62px!important;bottom:0!important;width:190px!important;height:auto!important;max-height:none!important;padding:10px 8px!important;display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;gap:6px!important;overflow-x:hidden!important;overflow-y:auto!important;border-right:2px solid #e6eaf2;border-bottom:0!important;z-index:30}
+ nav#nav button{flex:0 0 auto!important;width:100%!important;white-space:normal!important;padding:9px 10px!important;font-size:12px!important;border-radius:9px!important}
+ .menu-group{display:flex!important;flex-direction:column!important;width:100%!important}
+ .submenu{position:static!important;min-width:0!important;width:100%!important;max-height:none!important;overflow:visible!important}
+ main.wrap{width:100%!important;max-width:none!important;margin:0!important;padding:78px 10px 16px 202px!important}
  .grid{grid-template-columns:1fr!important}
  .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
  .card{padding:13px!important;border-radius:12px!important;margin-bottom:12px!important}
@@ -124,7 +127,7 @@ input,select,textarea{border-color:#d7deea!important;border-radius:8px!important
 }
 @media(max-width:420px){
  header h2{font-size:15px!important}
- main.wrap{padding-top:116px!important}
+ main.wrap{padding-top:78px!important;padding-left:202px!important}
  #dashboard .dashcards{grid-template-columns:1fr 1fr!important}
  .stats{grid-template-columns:1fr 1fr!important}
  nav#nav button{padding:8px 9px!important;font-size:11px!important}
