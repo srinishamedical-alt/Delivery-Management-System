@@ -235,8 +235,40 @@ nav#nav button{visibility:visible!important}
  #nav>button,#nav .menu-group>button{font-size:12px!important;padding:9px!important}
  #nav .submenu:not(.hidden) button{font-size:12px!important}
 }
+
+/* ONCOURSE-inspired SRINISHA DMS visual refresh: clean rounded surfaces, blue accents */
+body{background:linear-gradient(145deg,#f8fbff 0%,#edf4ff 55%,#f7f9fc 100%)!important;color:#172b4d!important}
+header{background:rgba(255,255,255,.94)!important;color:#102b50!important;border-bottom:1px solid #e2eaf5!important;box-shadow:0 5px 24px #163d6a12!important;backdrop-filter:blur(12px)!important}
+header h2{font-weight:850!important;letter-spacing:-.45px!important}
+main.wrap{padding-top:100px!important}
+.card{background:rgba(255,255,255,.96)!important;border:1px solid #e3ebf7!important;border-radius:20px!important;box-shadow:0 10px 30px #163d6a0b!important}
+button{background:linear-gradient(135deg,#1677ed,#075bd5)!important;border-radius:11px!important;box-shadow:0 3px 9px #1265ed16!important;transition:transform .15s,box-shadow .15s}
+button:hover{transform:translateY(-1px);box-shadow:0 6px 14px #1265ed24!important}
+button.red{background:linear-gradient(135deg,#f04458,#d92d20)!important}
+button.gray{background:#64748b!important}
+nav#nav{background:linear-gradient(180deg,#092b58 0%,#061a3a 100%)!important;border:0!important;border-radius:0 0 18px 0!important;box-shadow:8px 0 30px #061a3a20!important}
+nav#nav button, #nav>button,#nav .menu-group>button{color:#eaf3ff!important;-webkit-text-fill-color:#eaf3ff!important;background:transparent!important;border:1px solid transparent!important;border-radius:12px!important;font-weight:700!important;letter-spacing:.05px!important;padding:12px 14px!important;min-height:44px!important}
+nav#nav button:hover,nav#nav button.active,#nav>button:hover,#nav .menu-group>button:hover{background:linear-gradient(110deg,#1677ed,#075bd5)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;box-shadow:0 5px 14px #1677ed35!important}
+#nav .submenu:not(.hidden),#nav div[id$=Submenu]:not(.hidden){background:#f7fbff!important;border:1px solid #d8e7fb!important;border-radius:14px!important;padding:8px!important;box-shadow:0 8px 20px #00152d12!important;gap:5px!important}
+#nav .submenu:not(.hidden) button,#nav div[id$=Submenu]:not(.hidden) button{background:#fff!important;color:#164071!important;-webkit-text-fill-color:#164071!important;border:1px solid #e1ebf8!important;border-radius:9px!important;font-weight:650!important;font-size:13px!important;padding:10px 11px!important;min-height:38px!important}
+#nav .submenu:not(.hidden) button:hover,#nav div[id$=Submenu]:not(.hidden) button:hover{background:#e8f2ff!important;color:#075bd5!important;-webkit-text-fill-color:#075bd5!important;border-color:#a9ccfa!important}
+input,select,textarea{border:1px solid #d5e1f0!important;border-radius:10px!important;background:#fff!important}
+input:focus,select:focus,textarea:focus{outline:2px solid #b9d8ff!important;border-color:#1677ed!important}
+th{background:#edf5ff!important;color:#183b67!important}
+.stat{background:linear-gradient(145deg,#fff,#f3f8ff)!important;border:1px solid #e1ebf8!important;border-radius:16px!important}
+@media(max-width:768px){
+ header{height:62px!important;min-height:62px!important;padding:10px 12px!important}
+ main.wrap{padding:76px 10px 16px!important}
+ nav#nav{top:62px!important;bottom:0!important;left:0!important;width:min(82vw,300px)!important;padding:12px!important;border-radius:0 18px 18px 0!important;z-index:1000!important}
+ nav#nav button,#nav>button,#nav .menu-group>button{font-size:13px!important;padding:11px 12px!important}
+ .card{padding:14px!important;border-radius:16px!important}
+ .grid,.stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .tablewrap{border-radius:12px!important}
+}
+@media(max-width:420px){.grid,.stats{grid-template-columns:1fr!important}header h2{font-size:18px!important}}
+
 </style></head><body>
-<header><h2>DMS</h2><nav id="nav" class="hidden"><button onclick="go('dashboard')">🏠 Dashboard</button><div class="menu-group"><button type="button" onclick="toggleMenu('entrySubmenu')">📝 ENTRY MENU ▾</button><div id="entrySubmenu" class="submenu hidden"><button onclick="go('invoice')">🧾 Invoice Entry</button><button onclick="go('handover')">📦 📦BILL DISPATCH ENTRY Entry</button><button onclick="go('customerExpiryReturn')">🧪 EXPIRY RETURN Entry</button><button onclick="go('repStockTaken')">📦 REP Stock Entry</button><button onclick="go('expenses')">💸 Expenses Entry</button><button onclick="go('personalExpenses')">🏠 Personal Expenses Entry</button></div></div><button onclick="go('payment')">💰 PAYMENT ENTRY</button><button onclick="go('purchasePayment')">🛒 PURCHASE PAYMENT ENTRY</button><div class="menu-group"><button type="button" onclick="toggleMenu('reportsSubmenu')">📊 REPORT MENU ▾</button><div id="reportsSubmenu" class="submenu hidden"><button onclick="go('reports')">🧾 Invoice Report</button><button onclick="go('invoicePaymentReport')">💳 Invoice Payment / Balance Report</button><button onclick="go('dailyPaymentReport')">💰 Daily Payment Report</button><button onclick="go('purchasePaymentReport')">🛒 Purchase Payment Report</button><button onclick="go('dmsEntryReports')">🧪 Expiry Return & REP Stock Reports</button><button onclick="go('expenseReport')">💸 Date-wise Expenses Report</button><button onclick="go('personalExpenseReport')">🏠 Personal Expenses Date-wise Report</button><button onclick="go('handoverReport')">📦 Bill-wise Handover Report</button></div></div><button onclick="go('settings')">⚙️ Settings</button><button class="gray" onclick="logout()">Logout</button></nav></header>
+<header><h2>🚚 REP</h2><nav id="nav" class="hidden"><button onclick="go('dashboard')">🏠 Dashboard</button><div class="menu-group"><button type="button" onclick="toggleMenu('entrySubmenu')">📝 ENTRY MENU ▾</button><div id="entrySubmenu" class="submenu hidden"><button onclick="go('invoice')">🧾 Invoice Entry</button><button onclick="go('handover')">📦 Master Handover Entry</button><button onclick="go('customerExpiryReturn')">🧪 EXPIRY RETURN Entry</button><button onclick="go('repStockTaken')">📦 REP Stock Entry</button><button onclick="go('expenses')">💸 Expenses Entry</button><button onclick="go('personalExpenses')">🏠 Personal Expenses Entry</button></div></div><button onclick="go('payment')">💰 PAYMENT ENTRY</button><button onclick="go('purchasePayment')">🛒 PURCHASE PAYMENT ENTRY</button><div class="menu-group"><button type="button" onclick="toggleMenu('reportsSubmenu')">📊 REPORT MENU ▾</button><div id="reportsSubmenu" class="submenu hidden"><button onclick="go('reports')">🧾 Invoice Report</button><button onclick="go('invoicePaymentReport')">💳 Invoice Payment / Balance Report</button><button onclick="go('dailyPaymentReport')">💰 Daily Payment Report</button><button onclick="go('purchasePaymentReport')">🛒 Purchase Payment Report</button><button onclick="go('dmsEntryReports')">🧪 Expiry Return & REP Stock Reports</button><button onclick="go('expenseReport')">💸 Date-wise Expenses Report</button><button onclick="go('personalExpenseReport')">🏠 Personal Expenses Date-wise Report</button><button onclick="go('handoverReport')">📦 Bill-wise Handover Report</button></div></div><button onclick="go('settings')">⚙️ Settings</button><button class="gray" onclick="logout()">Logout</button></nav></header>
 <main class="wrap">
 <section id="login" class="card login"><h3>🔐 Secure Login</h3><form onsubmit="login(event)"><input id="email" type="email" placeholder="Admin email" required><input id="password" type="password" placeholder="Password" required><button>Login</button></form><p id="loginMsg"></p></section>
 <div id="app" class="hidden">
@@ -256,7 +288,7 @@ nav#nav button{visibility:visible!important}
 <div class="dashpanel recent"><h3>📋 Recent Deliveries <a href="#" onclick="go('reports');return false">View All →</a></h3><div class="recent-table"><table><thead><tr><th>Date</th><th>Customer</th><th>Status</th><th>Amount (₹)</th></tr></thead><tbody><tr><td>—</td><td>Recent invoice records appear in Reports</td><td><span class="pill pending">Pending</span></td><td>—</td></tr></tbody></table></div></div>
 <div class="dashpanel metrics"><h3>📊 Key Metrics <small>(This Month)</small></h3><div class="keygrid"><div class="key blue-key"><span>👥 Total Customers</span><b>—</b></div><div class="key green-key"><span>📦 Total Orders</span><b id="dashSummaryOrders">—</b></div><div class="key yellow-key"><span>🛣️ On Route</span><b>—</b></div><div class="key purple-key"><span>✓ On Time Delivery</span><b>—</b></div></div><div class="summaryrow"><span>💳 Payments Received</span><b id="dashPayments">₹0.00</b></div><div class="summaryrow"><span>🪙 Expenses Today</span><b id="dashExpenses">₹0.00</b></div><div class="summaryrow"><span>📈 Net Profit</span><b id="dashProfit">₹0.00</b></div></div>
 </div></section>
-<section class="card" id="invoiceImport"><h3>📥 Import Invoices</h3><p>Upload CSV invoice data. Imported bills will be available in Invoice Report and 📦BILL DISPATCH ENTRY.</p><div class="grid"><button type="button" class="gray" onclick="downloadInvoiceSample()">⬇ Download Sample Import Invoices</button><input id="invoiceImportFile" type="file" accept=".csv,text/csv"><button type="button" onclick="importInvoices()">📤 Import Invoices</button></div><p id="invoiceImportResult" aria-live="polite"></p></section>
+<section class="card" id="invoiceImport"><h3>📥 Import Invoices</h3><p>Upload CSV invoice data. Imported bills will be available in Invoice Report and Master Handover.</p><div class="grid"><button type="button" class="gray" onclick="downloadInvoiceSample()">⬇ Download Sample Import Invoices</button><input id="invoiceImportFile" type="file" accept=".csv,text/csv"><button type="button" onclick="importInvoices()">📤 Import Invoices</button></div><p id="invoiceImportResult" aria-live="polite"></p></section>
 <section class="card" id="invoice"><h3>📌 Invoice Entry</h3><form onsubmit="saveInvoice(event)"><input type="hidden" id="id"><div class="grid"><input id="no" placeholder="Invoice Number" required><input id="customer" placeholder="Customer Name" required><input id="date" type="date" required><input id="amount" type="number" min="0" step=".01" placeholder="Invoice Amount" required><input id="deliveryBoy" placeholder="Delivery Boy Name"><input id="orderBy" placeholder="Order Given By Name"><select id="status"><option>Pending</option><option>Delivered</option><option>Cancel</option></select><textarea id="remark" placeholder="Remark"></textarea></div><button>Save / Update Invoice</button><button type="button" class="gray" onclick="clearInvoice()">Clear</button></form></section>
 <section class="card hidden" id="purchasePayment"><h3>🛒 Purchase Payment Entry</h3><form onsubmit="savePurchasePayment(event)"><div class="grid">
 <input id="purchasePayDate" type="date" required><select id="purchasePayType" required><option>Purchase</option><option>Credit Loan</option></select><input id="purchasePayDueDate" type="date" required><input id="purchasePaySupplier" placeholder="Supplier / Lender Name" required>
@@ -317,7 +349,7 @@ nav#nav button{visibility:visible!important}
 <div class="grid employee-permissions">
 <label><input type="checkbox" id="permInvoice" style="width:auto"> Invoice</label>
 <label><input type="checkbox" id="permPayment" style="width:auto"> Payments</label>
-<label><input type="checkbox" id="permHandover" style="width:auto"> 📦BILL DISPATCH ENTRY</label>
+<label><input type="checkbox" id="permHandover" style="width:auto"> Master Handover</label>
 <label><input type="checkbox" id="permExpenses" style="width:auto"> Expenses</label>
 <label><input type="checkbox" id="permReports" style="width:auto"> Reports</label>
 </div>
@@ -333,7 +365,7 @@ let invoices=[],payments=[],expenses=[],user=null;const $=id=>document.getElemen
 async function api(url,opts={}){let r=await fetch('/api'+url,{credentials:'same-origin',headers:{'Content-Type':'application/json'},...opts});let d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error||'Request failed');return d}
 async function login(e){e.preventDefault();$('loginMsg').textContent='Signing in…';try{let d=await api('/auth/login',{method:'POST',body:JSON.stringify({email:$('email').value,password:$('password').value})});user=d.user;showApp();}catch(err){$('loginMsg').textContent=err.message}}
 async function logout(){await api('/auth/logout',{method:'POST'});user=null;$('app').classList.add('hidden');$('nav').classList.add('hidden');$('login').classList.remove('hidden')}
-const moduleTitles={dashboard:'Dashboard',invoice:'Invoice',payment:'Payments',handover:'📦BILL DISPATCH ENTRY',expenses:'Expenses',reports:'Reports',settings:'Settings'};
+const moduleTitles={dashboard:'Dashboard',invoice:'Invoice',payment:'Payments',handover:'Master Handover',expenses:'Expenses',reports:'Reports',settings:'Settings'};
 function currentModule(){return window.currentSection||'dashboard'}
 function openModule(id){go(id)}
 function applyModuleView(){go(currentModule())}
