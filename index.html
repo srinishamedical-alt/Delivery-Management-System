@@ -189,52 +189,6 @@ nav#nav button{visibility:visible!important}
 #nav div[id$="Submenu"] button:hover{
  color:#fff!important;-webkit-text-fill-color:#fff!important;background:#075fe8!important;
 }
-
-
-/* FINAL PC + MOBILE menu visibility / submenu toggle correction */
-#nav{box-sizing:border-box!important}
-#nav .menu-group{display:flex!important;flex-direction:column!important;width:100%!important;min-width:0!important}
-#nav .menu-group>button{display:block!important;width:100%!important;min-height:42px!important;box-sizing:border-box!important}
-#nav .submenu.hidden,
-#nav div[id$="Submenu"].hidden{display:none!important;visibility:hidden!important;height:0!important;overflow:hidden!important;padding:0!important;margin:0!important;border:0!important}
-#nav .submenu:not(.hidden),
-#nav div[id$="Submenu"]:not(.hidden){display:flex!important;visibility:visible!important;height:auto!important;max-height:none!important;overflow:visible!important;flex-direction:column!important;gap:6px!important;padding:8px!important;margin:4px 0 8px!important;background:#f7fbff!important;border:2px solid #7ba6dc!important;border-radius:10px!important}
-#nav .submenu:not(.hidden) button,
-#nav div[id$="Submenu"]:not(.hidden) button{
- display:block!important;width:100%!important;height:auto!important;min-height:40px!important;
- box-sizing:border-box!important;overflow:visible!important;
- color:#09254b!important;-webkit-text-fill-color:#09254b!important;
- background:#e6f0ff!important;font-family:Arial,sans-serif!important;
- font-size:14px!important;font-weight:900!important;line-height:1.35!important;
- text-align:left!important;text-indent:0!important;white-space:normal!important;
- padding:9px 10px!important;border:1px solid #9bbbe5!important;border-radius:7px!important;
- visibility:visible!important;opacity:1!important
-}
-#nav .submenu:not(.hidden) button:hover,
-#nav div[id$="Submenu"]:not(.hidden) button:hover{
- color:#fff!important;-webkit-text-fill-color:#fff!important;background:#075fe8!important
-}
-@media(max-width:768px){
- #nav{left:0!important;top:62px!important;bottom:0!important;width:210px!important;
-  padding:10px 8px!important;display:flex!important;flex-direction:column!important;
-  flex-wrap:nowrap!important;overflow-x:hidden!important;overflow-y:auto!important;
-  background:#061a3a!important;z-index:1000!important}
- #nav>button,#nav .menu-group>button{
-  width:100%!important;min-height:44px!important;display:block!important;
-  color:#fff!important;-webkit-text-fill-color:#fff!important;background:#123d70!important;
-  font-size:13px!important;font-weight:900!important;line-height:1.3!important;
-  white-space:normal!important;text-align:left!important;padding:10px!important
- }
- header{padding-left:220px!important}
- main.wrap{padding-left:222px!important}
-}
-@media(max-width:420px){
- #nav{width:190px!important}
- header{padding-left:200px!important}
- main.wrap{padding-left:202px!important}
- #nav>button,#nav .menu-group>button{font-size:12px!important;padding:9px!important}
- #nav .submenu:not(.hidden) button{font-size:12px!important}
-}
 </style></head><body>
 <header><h2>🚚 REP</h2><nav id="nav" class="hidden"><button onclick="go('dashboard')">🏠 Dashboard</button><div class="menu-group"><button type="button" onclick="toggleMenu('entrySubmenu')">📝 ENTRY MENU ▾</button><div id="entrySubmenu" class="submenu hidden"><button onclick="go('invoice')">🧾 Invoice Entry</button><button onclick="go('handover')">📦 Master Handover Entry</button><button onclick="go('customerExpiryReturn')">🧪 EXPIRY RETURN Entry</button><button onclick="go('repStockTaken')">📦 REP Stock Entry</button><button onclick="go('expenses')">💸 Expenses Entry</button><button onclick="go('personalExpenses')">🏠 Personal Expenses Entry</button></div></div><button onclick="go('payment')">💰 PAYMENT ENTRY</button><button onclick="go('purchasePayment')">🛒 PURCHASE PAYMENT ENTRY</button><div class="menu-group"><button type="button" onclick="toggleMenu('reportsSubmenu')">📊 REPORT MENU ▾</button><div id="reportsSubmenu" class="submenu hidden"><button onclick="go('reports')">🧾 Invoice Report</button><button onclick="go('invoicePaymentReport')">💳 Invoice Payment / Balance Report</button><button onclick="go('dailyPaymentReport')">💰 Daily Payment Report</button><button onclick="go('purchasePaymentReport')">🛒 Purchase Payment Report</button><button onclick="go('dmsEntryReports')">🧪 Expiry Return & REP Stock Reports</button><button onclick="go('expenseReport')">💸 Date-wise Expenses Report</button><button onclick="go('personalExpenseReport')">🏠 Personal Expenses Date-wise Report</button><button onclick="go('handoverReport')">📦 Bill-wise Handover Report</button></div></div><button onclick="go('settings')">⚙️ Settings</button><button class="gray" onclick="logout()">Logout</button></nav></header>
 <main class="wrap">
@@ -501,52 +455,6 @@ nav#nav button{visibility:visible!important}
 #nav div[id$="Submenu"] button:hover{
  color:#fff!important;-webkit-text-fill-color:#fff!important;background:#075fe8!important;
 }
-
-
-/* FINAL PC + MOBILE menu visibility / submenu toggle correction */
-#nav{box-sizing:border-box!important}
-#nav .menu-group{display:flex!important;flex-direction:column!important;width:100%!important;min-width:0!important}
-#nav .menu-group>button{display:block!important;width:100%!important;min-height:42px!important;box-sizing:border-box!important}
-#nav .submenu.hidden,
-#nav div[id$="Submenu"].hidden{display:none!important;visibility:hidden!important;height:0!important;overflow:hidden!important;padding:0!important;margin:0!important;border:0!important}
-#nav .submenu:not(.hidden),
-#nav div[id$="Submenu"]:not(.hidden){display:flex!important;visibility:visible!important;height:auto!important;max-height:none!important;overflow:visible!important;flex-direction:column!important;gap:6px!important;padding:8px!important;margin:4px 0 8px!important;background:#f7fbff!important;border:2px solid #7ba6dc!important;border-radius:10px!important}
-#nav .submenu:not(.hidden) button,
-#nav div[id$="Submenu"]:not(.hidden) button{
- display:block!important;width:100%!important;height:auto!important;min-height:40px!important;
- box-sizing:border-box!important;overflow:visible!important;
- color:#09254b!important;-webkit-text-fill-color:#09254b!important;
- background:#e6f0ff!important;font-family:Arial,sans-serif!important;
- font-size:14px!important;font-weight:900!important;line-height:1.35!important;
- text-align:left!important;text-indent:0!important;white-space:normal!important;
- padding:9px 10px!important;border:1px solid #9bbbe5!important;border-radius:7px!important;
- visibility:visible!important;opacity:1!important
-}
-#nav .submenu:not(.hidden) button:hover,
-#nav div[id$="Submenu"]:not(.hidden) button:hover{
- color:#fff!important;-webkit-text-fill-color:#fff!important;background:#075fe8!important
-}
-@media(max-width:768px){
- #nav{left:0!important;top:62px!important;bottom:0!important;width:210px!important;
-  padding:10px 8px!important;display:flex!important;flex-direction:column!important;
-  flex-wrap:nowrap!important;overflow-x:hidden!important;overflow-y:auto!important;
-  background:#061a3a!important;z-index:1000!important}
- #nav>button,#nav .menu-group>button{
-  width:100%!important;min-height:44px!important;display:block!important;
-  color:#fff!important;-webkit-text-fill-color:#fff!important;background:#123d70!important;
-  font-size:13px!important;font-weight:900!important;line-height:1.3!important;
-  white-space:normal!important;text-align:left!important;padding:10px!important
- }
- header{padding-left:220px!important}
- main.wrap{padding-left:222px!important}
-}
-@media(max-width:420px){
- #nav{width:190px!important}
- header{padding-left:200px!important}
- main.wrap{padding-left:202px!important}
- #nav>button,#nav .menu-group>button{font-size:12px!important;padding:9px!important}
- #nav .submenu:not(.hidden) button{font-size:12px!important}
-}
 </style></head><body><h2>DAILY PAYMENT REPORT</h2><table><thead><tr><th>#</th><th>Date</th><th>Customer</th><th>Invoice</th><th>Amount</th><th>Mode</th><th>Received By</th><th>Remarks</th></tr></thead><tbody>${rows}</tbody></table><p class="total">Selected Entries: ${selected.length} | Total Collection: ${money(total)}</p><script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close()}
 function exportDailyPaymentsCSV(){let rows=[...document.querySelectorAll('#dailyPaymentRows tr')].map(tr=>[...tr.querySelectorAll('td')].slice(1).map(td=>td.innerText));if(!rows.length)return alert('No report rows');let csv=[['#','Payment Date','Customer','Invoice','Amount','Mode','Received By','Remarks'],...rows].map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');let b=new Blob([csv],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='daily-payment-report.csv';a.click();URL.revokeObjectURL(a.href)}
 
@@ -673,52 +581,6 @@ nav#nav button{visibility:visible!important}
 #nav .submenu button:hover,
 #nav div[id$="Submenu"] button:hover{
  color:#fff!important;-webkit-text-fill-color:#fff!important;background:#075fe8!important;
-}
-
-
-/* FINAL PC + MOBILE menu visibility / submenu toggle correction */
-#nav{box-sizing:border-box!important}
-#nav .menu-group{display:flex!important;flex-direction:column!important;width:100%!important;min-width:0!important}
-#nav .menu-group>button{display:block!important;width:100%!important;min-height:42px!important;box-sizing:border-box!important}
-#nav .submenu.hidden,
-#nav div[id$="Submenu"].hidden{display:none!important;visibility:hidden!important;height:0!important;overflow:hidden!important;padding:0!important;margin:0!important;border:0!important}
-#nav .submenu:not(.hidden),
-#nav div[id$="Submenu"]:not(.hidden){display:flex!important;visibility:visible!important;height:auto!important;max-height:none!important;overflow:visible!important;flex-direction:column!important;gap:6px!important;padding:8px!important;margin:4px 0 8px!important;background:#f7fbff!important;border:2px solid #7ba6dc!important;border-radius:10px!important}
-#nav .submenu:not(.hidden) button,
-#nav div[id$="Submenu"]:not(.hidden) button{
- display:block!important;width:100%!important;height:auto!important;min-height:40px!important;
- box-sizing:border-box!important;overflow:visible!important;
- color:#09254b!important;-webkit-text-fill-color:#09254b!important;
- background:#e6f0ff!important;font-family:Arial,sans-serif!important;
- font-size:14px!important;font-weight:900!important;line-height:1.35!important;
- text-align:left!important;text-indent:0!important;white-space:normal!important;
- padding:9px 10px!important;border:1px solid #9bbbe5!important;border-radius:7px!important;
- visibility:visible!important;opacity:1!important
-}
-#nav .submenu:not(.hidden) button:hover,
-#nav div[id$="Submenu"]:not(.hidden) button:hover{
- color:#fff!important;-webkit-text-fill-color:#fff!important;background:#075fe8!important
-}
-@media(max-width:768px){
- #nav{left:0!important;top:62px!important;bottom:0!important;width:210px!important;
-  padding:10px 8px!important;display:flex!important;flex-direction:column!important;
-  flex-wrap:nowrap!important;overflow-x:hidden!important;overflow-y:auto!important;
-  background:#061a3a!important;z-index:1000!important}
- #nav>button,#nav .menu-group>button{
-  width:100%!important;min-height:44px!important;display:block!important;
-  color:#fff!important;-webkit-text-fill-color:#fff!important;background:#123d70!important;
-  font-size:13px!important;font-weight:900!important;line-height:1.3!important;
-  white-space:normal!important;text-align:left!important;padding:10px!important
- }
- header{padding-left:220px!important}
- main.wrap{padding-left:222px!important}
-}
-@media(max-width:420px){
- #nav{width:190px!important}
- header{padding-left:200px!important}
- main.wrap{padding-left:202px!important}
- #nav>button,#nav .menu-group>button{font-size:12px!important;padding:9px!important}
- #nav .submenu:not(.hidden) button{font-size:12px!important}
 }
 </style></head><body><h2>DATE-WISE EXPENSES REPORT</h2><table><thead><tr><th>#</th><th>Date</th><th>Category</th><th>Expense Name</th><th>Amount</th><th>Mode</th><th>Remarks</th></tr></thead><tbody>${rows.join('')}</tbody></table><script>window.onload=()=>window.print()<\\/script></body></html>`);w.document.close()}
 function exportExpenseCSV(){let rows=[...document.querySelectorAll('#expenseRows tr')].map(tr=>[...tr.querySelectorAll('td')].slice(0,7).map(td=>td.innerText));if(!rows.length)return alert('No report rows');let csv=[['#','Date','Category','Expense Name','Amount','Payment Mode','Remarks'],...rows].map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\\r\\n');let b=new Blob([csv],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='date-wise-expenses-report.csv';a.click();URL.revokeObjectURL(a.href)}
@@ -851,52 +713,6 @@ nav#nav button{visibility:visible!important}
 #nav div[id$="Submenu"] button:hover{
  color:#fff!important;-webkit-text-fill-color:#fff!important;background:#075fe8!important;
 }
-
-
-/* FINAL PC + MOBILE menu visibility / submenu toggle correction */
-#nav{box-sizing:border-box!important}
-#nav .menu-group{display:flex!important;flex-direction:column!important;width:100%!important;min-width:0!important}
-#nav .menu-group>button{display:block!important;width:100%!important;min-height:42px!important;box-sizing:border-box!important}
-#nav .submenu.hidden,
-#nav div[id$="Submenu"].hidden{display:none!important;visibility:hidden!important;height:0!important;overflow:hidden!important;padding:0!important;margin:0!important;border:0!important}
-#nav .submenu:not(.hidden),
-#nav div[id$="Submenu"]:not(.hidden){display:flex!important;visibility:visible!important;height:auto!important;max-height:none!important;overflow:visible!important;flex-direction:column!important;gap:6px!important;padding:8px!important;margin:4px 0 8px!important;background:#f7fbff!important;border:2px solid #7ba6dc!important;border-radius:10px!important}
-#nav .submenu:not(.hidden) button,
-#nav div[id$="Submenu"]:not(.hidden) button{
- display:block!important;width:100%!important;height:auto!important;min-height:40px!important;
- box-sizing:border-box!important;overflow:visible!important;
- color:#09254b!important;-webkit-text-fill-color:#09254b!important;
- background:#e6f0ff!important;font-family:Arial,sans-serif!important;
- font-size:14px!important;font-weight:900!important;line-height:1.35!important;
- text-align:left!important;text-indent:0!important;white-space:normal!important;
- padding:9px 10px!important;border:1px solid #9bbbe5!important;border-radius:7px!important;
- visibility:visible!important;opacity:1!important
-}
-#nav .submenu:not(.hidden) button:hover,
-#nav div[id$="Submenu"]:not(.hidden) button:hover{
- color:#fff!important;-webkit-text-fill-color:#fff!important;background:#075fe8!important
-}
-@media(max-width:768px){
- #nav{left:0!important;top:62px!important;bottom:0!important;width:210px!important;
-  padding:10px 8px!important;display:flex!important;flex-direction:column!important;
-  flex-wrap:nowrap!important;overflow-x:hidden!important;overflow-y:auto!important;
-  background:#061a3a!important;z-index:1000!important}
- #nav>button,#nav .menu-group>button{
-  width:100%!important;min-height:44px!important;display:block!important;
-  color:#fff!important;-webkit-text-fill-color:#fff!important;background:#123d70!important;
-  font-size:13px!important;font-weight:900!important;line-height:1.3!important;
-  white-space:normal!important;text-align:left!important;padding:10px!important
- }
- header{padding-left:220px!important}
- main.wrap{padding-left:222px!important}
-}
-@media(max-width:420px){
- #nav{width:190px!important}
- header{padding-left:200px!important}
- main.wrap{padding-left:202px!important}
- #nav>button,#nav .menu-group>button{font-size:12px!important;padding:9px!important}
- #nav .submenu:not(.hidden) button{font-size:12px!important}
-}
 </style></head><body><h2>SRINISHA MEDICAL</h2><h3>Customer Expiry Stock Return</h3><p>Customer: ${esc($('expiryCustomerName').value)} | Order By: ${esc($('expiryOrderBy').value)} | Date: ${esc($('expiryReturnDate').value)}</p><table><thead><tr><th>Product</th><th>Batch</th><th>MRP</th><th>Qty</th><th>Discount</th><th>Expiry Date</th><th>Mfg Company</th><th>Mfg Date</th><th>Total Amount</th></tr></thead><tbody>${rows}</tbody></table><p>Subtotal: ${$('expirySubtotal').value} | Discount Amount: ${$('expiryDiscountTotal').value} | Grand Total: ${$('expiryGrandTotal').value}</p></body></html>`);w.document.close();w.print()}
 
 let repStockTakenItems=[],repStockTakenRecords=[];
@@ -966,52 +782,6 @@ nav#nav button{visibility:visible!important}
 #nav .submenu button:hover,
 #nav div[id$="Submenu"] button:hover{
  color:#fff!important;-webkit-text-fill-color:#fff!important;background:#075fe8!important;
-}
-
-
-/* FINAL PC + MOBILE menu visibility / submenu toggle correction */
-#nav{box-sizing:border-box!important}
-#nav .menu-group{display:flex!important;flex-direction:column!important;width:100%!important;min-width:0!important}
-#nav .menu-group>button{display:block!important;width:100%!important;min-height:42px!important;box-sizing:border-box!important}
-#nav .submenu.hidden,
-#nav div[id$="Submenu"].hidden{display:none!important;visibility:hidden!important;height:0!important;overflow:hidden!important;padding:0!important;margin:0!important;border:0!important}
-#nav .submenu:not(.hidden),
-#nav div[id$="Submenu"]:not(.hidden){display:flex!important;visibility:visible!important;height:auto!important;max-height:none!important;overflow:visible!important;flex-direction:column!important;gap:6px!important;padding:8px!important;margin:4px 0 8px!important;background:#f7fbff!important;border:2px solid #7ba6dc!important;border-radius:10px!important}
-#nav .submenu:not(.hidden) button,
-#nav div[id$="Submenu"]:not(.hidden) button{
- display:block!important;width:100%!important;height:auto!important;min-height:40px!important;
- box-sizing:border-box!important;overflow:visible!important;
- color:#09254b!important;-webkit-text-fill-color:#09254b!important;
- background:#e6f0ff!important;font-family:Arial,sans-serif!important;
- font-size:14px!important;font-weight:900!important;line-height:1.35!important;
- text-align:left!important;text-indent:0!important;white-space:normal!important;
- padding:9px 10px!important;border:1px solid #9bbbe5!important;border-radius:7px!important;
- visibility:visible!important;opacity:1!important
-}
-#nav .submenu:not(.hidden) button:hover,
-#nav div[id$="Submenu"]:not(.hidden) button:hover{
- color:#fff!important;-webkit-text-fill-color:#fff!important;background:#075fe8!important
-}
-@media(max-width:768px){
- #nav{left:0!important;top:62px!important;bottom:0!important;width:210px!important;
-  padding:10px 8px!important;display:flex!important;flex-direction:column!important;
-  flex-wrap:nowrap!important;overflow-x:hidden!important;overflow-y:auto!important;
-  background:#061a3a!important;z-index:1000!important}
- #nav>button,#nav .menu-group>button{
-  width:100%!important;min-height:44px!important;display:block!important;
-  color:#fff!important;-webkit-text-fill-color:#fff!important;background:#123d70!important;
-  font-size:13px!important;font-weight:900!important;line-height:1.3!important;
-  white-space:normal!important;text-align:left!important;padding:10px!important
- }
- header{padding-left:220px!important}
- main.wrap{padding-left:222px!important}
-}
-@media(max-width:420px){
- #nav{width:190px!important}
- header{padding-left:200px!important}
- main.wrap{padding-left:202px!important}
- #nav>button,#nav .menu-group>button{font-size:12px!important;padding:9px!important}
- #nav .submenu:not(.hidden) button{font-size:12px!important}
 }
 </style></head><body><h2>SRINISHA MEDICAL</h2><h3>Rep Stock Taken</h3><p>Rep: ${esc($('repStockName').value)} | Date: ${esc($('repStockDate').value)}</p><table><thead><tr><th>Product</th><th>Qty</th><th>MRP</th><th>Expiry</th><th>Mfg Date</th><th>Mfg Name</th></tr></thead><tbody>${rows}</tbody></table><p>Total Qty: ${$('repStockTotalQty').value}</p></body></html>`);w.document.close();w.print()}
 </script></body></html>
