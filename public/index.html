@@ -299,6 +299,76 @@ header .brand-title{font-size:20px!important;font-weight:850!important;color:#07
 .srinisha-mega .mega-col button:hover{background:#e2efff!important;color:#0757c9!important}
 @media(max-width:1000px){header .brand-title{font-size:16px!important}.top-menu{max-width:calc(100vw - 220px)!important}.srinisha-mega{left:210px!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:600px){header{padding:8px!important;left:0!important;width:100%!important;flex-wrap:wrap!important;height:auto!important}.top-menu{max-width:100vw!important;width:100%!important;order:2!important}.top-menu .top-link{padding:7px!important;font-size:11px!important}.srinisha-mega{left:8px!important;right:8px!important;top:112px!important;grid-template-columns:1fr 1fr!important;max-height:calc(100vh - 120px)!important;padding:12px!important}.srinisha-mega .mega-col button{font-size:11px!important;padding:5px!important}}
+
+/* MENU-ONLY Oncourse-inspired blue/white refresh. All dashboard, login, forms,
+   reports, tables, data and JavaScript remain unchanged. */
+header{position:sticky!important;top:0!important;z-index:1200!important;
+ display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+ justify-content:space-between!important;align-items:center!important;gap:12px!important;
+ min-height:76px!important;padding:10px 18px!important;
+ background:linear-gradient(100deg,#edf5ff 0%,#ffffff 58%,#e4f0ff 100%)!important;
+ color:#08265b!important;border:1px solid #c9ddfb!important;border-radius:0 0 16px 16px!important;
+ box-shadow:0 4px 16px #1458a51a!important;}
+header .brand-title{margin:0!important;color:#075fe8!important;font-size:20px!important;
+ font-weight:850!important;white-space:nowrap!important;letter-spacing:.1px!important;}
+header .top-menu{display:flex!important;align-items:center!important;justify-content:flex-end!important;
+ flex-wrap:nowrap!important;gap:5px!important;min-width:0!important;max-width:100%!important;
+ overflow-x:auto!important;scrollbar-width:thin!important;}
+header .top-menu .top-link{flex:0 0 auto!important;background:transparent!important;color:#10234b!important;
+ -webkit-text-fill-color:#10234b!important;border:1px solid transparent!important;border-radius:12px!important;
+ box-shadow:none!important;padding:10px 11px!important;font-size:14px!important;font-weight:750!important;
+ white-space:nowrap!important;transition:background .15s,color .15s!important;}
+header .top-menu .top-link:hover,header .top-menu .top-link.active{background:#1265ed!important;
+ color:#fff!important;-webkit-text-fill-color:#fff!important;border-color:#1265ed!important;box-shadow:0 3px 10px #1265ed20!important;}
+.srinisha-mega{position:absolute!important;top:calc(100% + 8px)!important;left:clamp(12px,18vw,290px)!important;
+ right:18px!important;z-index:1300!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ gap:16px 20px!important;max-height:calc(100vh - 105px)!important;overflow:auto!important;
+ padding:20px!important;background:linear-gradient(145deg,#fff,#f5f9ff)!important;
+ border:1px solid #c9defb!important;border-radius:20px!important;box-shadow:0 14px 32px #0b3b7a20!important;}
+.srinisha-mega.hidden{display:none!important;}
+.srinisha-mega .mega-col{display:flex!important;flex-direction:column!important;gap:5px!important;min-width:0!important;}
+.srinisha-mega .mega-col h3{margin:0 0 7px!important;padding:0 0 8px!important;border-bottom:1px solid #dbe8fa!important;
+ color:#071b3a!important;font-size:15px!important;font-weight:850!important;}
+.srinisha-mega .mega-col button{background:transparent!important;color:#14284a!important;
+ -webkit-text-fill-color:#14284a!important;text-align:left!important;border:1px solid transparent!important;
+ border-radius:8px!important;box-shadow:none!important;padding:7px 8px!important;font-size:13px!important;font-weight:650!important;}
+.srinisha-mega .mega-col button:hover{background:#e2efff!important;color:#0757c9!important;
+ -webkit-text-fill-color:#0757c9!important;border-color:#c5dcff!important;transform:none!important;}
+nav#nav.hidden{display:none!important;}
+nav#nav:not(.hidden){position:fixed!important;left:0!important;top:76px!important;bottom:0!important;
+ width:250px!important;height:auto!important;max-height:none!important;z-index:1100!important;
+ display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;gap:7px!important;
+ overflow-x:hidden!important;overflow-y:auto!important;padding:14px 10px!important;
+ background:linear-gradient(180deg,#f9fcff 0%,#edf5ff 100%)!important;border-right:1px solid #d4e3f8!important;
+ box-shadow:5px 0 20px #0b3a7710!important;}
+nav#nav>button,nav#nav .menu-group>button{width:100%!important;flex:0 0 auto!important;
+ background:transparent!important;color:#10234b!important;-webkit-text-fill-color:#10234b!important;
+ border:1px solid transparent!important;border-radius:11px!important;font-weight:750!important;
+ text-align:left!important;white-space:normal!important;box-shadow:none!important;padding:11px 12px!important;}
+nav#nav>button:hover,nav#nav .menu-group>button:hover,nav#nav>button.active{background:#e0edff!important;
+ color:#075fe8!important;-webkit-text-fill-color:#075fe8!important;border-color:#c5dcff!important;}
+nav#nav .menu-group{display:flex!important;flex-direction:column!important;width:100%!important;min-width:0!important;}
+nav#nav .submenu.hidden{display:none!important;}
+nav#nav .submenu:not(.hidden){display:flex!important;flex-direction:column!important;gap:5px!important;
+ width:100%!important;min-width:0!important;max-height:none!important;overflow:visible!important;
+ padding:8px!important;margin:4px 0 8px!important;background:#fff!important;border:1px solid #d8e7fb!important;
+ border-radius:13px!important;box-shadow:0 6px 18px #173f7710!important;}
+nav#nav .submenu button{display:block!important;width:100%!important;background:#f5f9ff!important;
+ color:#14264b!important;-webkit-text-fill-color:#14264b!important;border:1px solid #e3edfb!important;
+ border-radius:8px!important;font-size:13px!important;font-weight:650!important;text-align:left!important;
+ white-space:normal!important;box-shadow:none!important;padding:9px 10px!important;min-height:36px!important;}
+nav#nav .submenu button:hover{background:#0876ed!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border-color:#0876ed!important;}
+@media(max-width:1000px){header .brand-title{font-size:16px!important}.srinisha-mega{left:210px!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:700px){header{min-height:68px!important;flex-wrap:wrap!important;padding:8px 10px!important;}
+ header .brand-title{font-size:16px!important;max-width:100%!important;}
+ header .top-menu{width:100%!important;order:2!important;justify-content:flex-start!important;}
+ header .top-menu .top-link{font-size:12px!important;padding:7px 8px!important;}
+ .srinisha-mega{position:fixed!important;left:8px!important;right:8px!important;top:112px!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;max-height:calc(100vh - 120px)!important;padding:12px!important;}
+ nav#nav:not(.hidden){top:68px!important;width:min(82vw,260px)!important;padding:10px!important;}
+ nav#nav>button,nav#nav .menu-group>button{font-size:12px!important;padding:9px 10px!important;}
+ nav#nav .submenu button{font-size:12px!important;padding:7px 8px!important;}
+}
 </style></head><body>
 <header><h2 class="brand-title">🚚 SRINISHA MEDICAL DMS</h2>
 <nav class="top-menu" aria-label="Main navigation">
